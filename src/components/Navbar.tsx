@@ -1,26 +1,21 @@
-const menuItems = ['หน้าแรก', 'สินค้า', 'โปรโมชั่น', 'ติดต่อเรา']
+import { Link } from "react-router-dom";
 
-function Navbar() {
+export default function Navbar() {
     return (
-        <header className="bg-slate-900 text-white shadow-md">
-            <nav className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <a href="#" className="text-xl font-bold tracking-tight">
-                    PC<span className="text-indigo-400">Store</span>
-                </a>
-                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                    {menuItems.map((item) => (
-                        <li key={item}>
-                            <a
-                              href="#"
-                              className="rounded px-1 text-slate-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">
-                                {item}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
+        <header className="border-b border-gray-200 bg-white">
+            <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+                <Link to='/' className="text-lg font-bold text-indigo-600">
+                    ร้านอุปกรณ์คอมพิวเตอร์หรูหราหมาเห่า
+                </Link>
+                <ul className="flex gap-4 text-sm font-medium">
+                    <li>
+                        <Link to='/' className="hover:text-indigo-600">หน้าแรก</Link>
+                    </li>
+                    <li>
+                        <Link to='/manage' className="hover:text-indigo-600">จัดการสินค้า</Link>
+                    </li>
+                </ul>"
             </nav>
         </header>
     )
 }
-
-export default Navbar

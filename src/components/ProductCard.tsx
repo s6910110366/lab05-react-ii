@@ -1,45 +1,39 @@
-import type { Product } from '../types/product'
+import { Link } from "react-router-dom"
+import type { Product } from "../types/product"
 
-export interface ProductCardProps {
+
+interface ProductCardProps {
     product: Product
+    isFavorite: boolean
+    onToggleFavorite: (id: number) => void
 }
 
-function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, isFavorite, onToggleFavorite }: ProductCardProps) {
     const inStock = product.stock > 0
 
     return (
-        <article className="flex flex-col justify-between rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-lg">
-            <div>
-                <span className="text-xs font-semibold uppercase tracking-wide text-indigo-500">
-                    {product.category}
-                </span>
-                <h3 className="mt-1 text-lg font-semibold text-slate-800">{product.name}</h3>
+        <div className="flex flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:shadow-md">
+            <div className="flex items-start justify-between gap-2">
+                <Link to={`/products/${product.id}`} className="font-semibold hover:text-indigo-600">
+                    {product.name}
+                </Link>
+                <button
+                    type="button"
+                    onClick={() => onToggleFavorite(product.id)}
+                    aria-pressed={isFavorite}
+                    aria-label={isFavorite ? 'เอาออกจากรายการถูกใจ' : 'เพิ่มในรายการถูกใจ'}
+                    className="text-xl leading-none"
+                >
+                    {isFavorite ? '❤️' : '🤍'}
+                </button>
             </div>
-
-            <div className="mt-4 flex items-center justify-between">
-              <p className="text-xl font-bold text-slate-900">
-                ฿{product.price.toLocaleString()}
-              </p>
-              {inStock ? (
-                <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
-                    พร้อมขาย 
-                </span>
-              ) : (
-                <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700">
-                    สินค้าหมด
-                </span>
-              )}
-            </div>
-
-            <button
-              type="button"
-              disabled={!inStock}
-              className="mt-4 w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-300"
+            <p className="mt-1 text-sm text-gray-500">{product.category?.name ?? 'ไม่ระบุหมวดหมู่'}</p>
+            <p className="mt-3 text-lg font-bold">{Number(product.price).toLocaleString('th-TH')}</p>
+            <span
+                className={`mt-3 inline-block self-start rounded-full px-3 py-1 text-xs font-medium ${inStock ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}
             >
-                เพิ่มลงตะกร้า
-            </button>
-        </article>
+                {inStock ? 'พร้อมขาย' : 'สินค้าหมด'}
+            </span>
+        </div>
     )
-}
-
-export default ProductCard
+}    

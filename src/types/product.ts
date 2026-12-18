@@ -1,8 +1,12 @@
+export interface Category {
+    id: number
+    name: string
+}
+
 export interface Product {
     id: number
     name: string
-    category: string
-    price: number
+    category: Category | null
+    price: number | string
     stock: number
-    isActive: boolean
 }
